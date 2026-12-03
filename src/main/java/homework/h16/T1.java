@@ -1,23 +1,45 @@
 package homework.h16;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 // https://leetcode.com/problems/flood-fill/
 public class T1 {
   public int[][] floodFill(int[][] image, int sr, int sc, int color) {
-    int original = image[sr][sc];
-    if (original != color) {
-      dfs(image, sr, sc, original, color);
+    int startColor = image[sr][sc];
+    if (startColor == color) {
+      return image;
     }
-    return image;
-  }
 
-  private void dfs(int[][] image, int r, int c, int original, int color) {
-    if (r < 0 || r >= image.length || c < 0 || c >= image[0].length || image[r][c] != original) {
-      return;
+    int rows = image.length;
+    int cols = image[0].length;
+    Queue<int[]> queue = new LinkedList<>();
+    queue.add(new int[] {sr, sc});
+    image[sr][sc] = color;
+
+    while (!queue.isEmpty()) {
+      int[] cell = queue.poll();
+      int r = cell[0];
+      int c = cell[1];
+
+      if (r + 1 < rows && image[r + 1][c] == startColor) {
+        image[r + 1][c] = color;
+        queue.add(new int[] {r + 1, c});
+      }
+      if (r - 1 >= 0 && image[r - 1][c] == startColor) {
+        image[r - 1][c] = color;
+        queue.add(new int[] {r - 1, c});
+      }
+      if (c + 1 < cols && image[r][c + 1] == startColor) {
+        image[r][c + 1] = color;
+        queue.add(new int[] {r, c + 1});
+      }
+      if (c - 1 >= 0 && image[r][c - 1] == startColor) {
+        image[r][c - 1] = color;
+        queue.add(new int[] {r, c - 1});
+      }
     }
-    image[r][c] = color;
-    dfs(image, r + 1, c, original, color);
-    dfs(image, r - 1, c, original, color);
-    dfs(image, r, c + 1, original, color);
-    dfs(image, r, c - 1, original, color);
+
+    return image;
   }
 }
