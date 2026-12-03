@@ -1,9 +1,8 @@
 package homework.h12;
 
-// https://leetcode.com/problems/height-checker/
-
 import java.util.Arrays;
 
+// https://leetcode.com/problems/height-checker/
 public class T1 {
   public int heightChecker(int[] heights) {
     int n = heights.length;

@@ -1,10 +1,10 @@
 package homework.h05;
 
 // base
-// https://leetcode.com/problems/squares-of-a-sorted-array/
 
 import java.util.Arrays;
 
+// https://leetcode.com/problems/squares-of-a-sorted-array/
 public class T2 {
   public int[] sortedSquares(int[] nums) {
     for (int i = 0; i < nums.length; i++) {

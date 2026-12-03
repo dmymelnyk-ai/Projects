@@ -1,10 +1,10 @@
 package homework.h06;
 
 // base
-// https://leetcode.com/problems/valid-anagram/
 
 import java.util.Arrays;
 
+// https://leetcode.com/problems/valid-anagram/
 public class T1 {
   public boolean isAnagram(String s, String t) {
     if (s.length() != t.length()) {
